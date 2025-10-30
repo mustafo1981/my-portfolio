@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ISMI - Portfolio</title>
+  <meta name="description" content="ISMI - Frontend developer portfolio" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================
+       CONFIG / THEME VARIABLES
+       ========================= */
+    :root{
+      --max-w:1100px;
+      --radius:14px;
+
+      /* Light theme colors */
+      --l-bg: #f6f8fb;
+      --l-surface: #ffffff;
+      --l-text: #0f1724;
+      --l-muted: #475569;
+      --l-accent: linear-gradient(90deg,#2563eb,#06b6d4);
+
+      /* Dark theme colors */
+      --d-bg: #061226;
+      --d-surface: #0f1724;
+      --d-text: #e6eef8;
+      --d-muted: #94a3b8;
+      --d-accent: linear-gradient(90deg,#38bdf8,#7c3aed);
+
+      /* Background image for page (replace with real Xorazm image URL) */
+      --bg-image: url("PLACEHOLDER_XORAZM.jpg"); /* <-- Replace with actual image URL or local path */
+
+      /* common */
+      --glass: rgba(255,255,255,0.06);
+      --shadow: 0 10px 40px rgba(2,6,23,0.25);
+    }
+
+    /* =========================
+       BASE STYLES
+       ========================= */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      background-color:var(--l-bg);
+      color:var(--l-text);
+      padding:28px;
+      display:flex;
+      justify-content:center;
+    }
+
+    /* page wrapper with subtle background image (parallax-like) */
+    .page{
+      width:100%;
+      max-width:var(--max-w);
+      position:relative;
+      overflow:hidden;
+      border-radius:16px;
+      background-image: var(--bg-image), linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      background-blend-mode:overlay;
+      background-size:cover;
+      background-position:center;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(2,6,23,0.06);
+    }
+
+    /* overlay to control darkness/lightness of bg image */
+    .bg-overlay{
+      position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.10), rgba(255,255,255,0.02));pointer-events:none;
+    }
+
+    .container{
+      position:relative;
+      z-index:2;
+      padding:28px;
+      backdrop-filter: blur(2px);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:58px;height:58px;border-radius:12px;
+      background:linear-gradient(135deg,#111827,#374151);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:20px;
+      box-shadow:0 8px 30px rgba(2,6,23,0.25);
+    }
+    .title{
+      display:flex;flex-direction:column;
+    }
+    .title .name{font-size:18px;font-weight:700}
+    .title .role{font-size:13px;color:var(--l-muted)}
+
+    nav{
+      display:flex;align-items:center;gap:10px;
+    }
+    nav a{font-size:14px;color:var(--l-muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a:hover{background:rgba(15,23,42,0.04)}
+
+    /* theme toggle button */
+    #themeBtn{cursor:pointer;border:none;background:transparent;padding:8px 10px;border-radius:10px;font-size:14px;color:var(--l-muted)}
+    #themeBtn:hover{background:rgba(15,23,42,0.04)}
+
+    /* =========================
+       HERO SECTION
+       ========================= */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:20px;
+      align-items:center;
+      margin-bottom:22px;
+    }
+    .intro{
+      background:linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.5));
+      padding:20px;border-radius:14px;
+    }
+    .intro h1{margin:0;font-size:28px}
+    .intro p{margin:8px 0 0;color:var(--l-muted);line-height:1.6}
+    .cta{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{
+      display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;
+      color:white;background:linear-gradient(90deg,#2563eb,#06b6d4);
+      box-shadow:0 8px 20px rgba(37,99,235,0.16);
+    }
+    .btn.ghost{background:transparent;color:var(--l-text);border:1px solid rgba(15,23,42,0.06);font-weight:600}
+
+    .profile{
+      padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.6));
+      display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+    }
+    .avatar{width:120px;height:120px;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#e0f2fe);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#0f1724}
+    .profile .small{font-size:13px;color:var(--l-muted)}
+
+    /* =========================
+       MAIN SECTIONS
+       ========================= */
+    .sections{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.6));
+      padding:18px;border-radius:12px;border:1px solid rgba(2,6,23,0.04);
+    }
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .section-title h3{margin:0;font-size:18px}
+    .text-muted{color:var(--l-muted);font-size:14px}
+
+    /* experience / projects */
+    .list{display:flex;flex-direction:column;gap:12px}
+    .item{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.6), transparent);border:1px solid rgba(2,6,23,0.02)}
+    .item h4{margin:0;font-size:16px}
+    .item .meta{font-size:13px;color:var(--l-muted);margin-top:6px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .skill{padding:6px 10px;border-radius:999px;background:#eef2ff;color:#1e293b;font-size:13px}
+
+    /* contact */
+    .contact-form label{display:block;font-size:13px;color:var(--l-muted);margin-top:10px}
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(2,6,23,0.06);margin-top:8px;font-size:14px}
+    .contact-form textarea{min-height:110px}
+    .download-cv{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#fc8c3b,#f97316);color:white;text-decoration:none;font-weight:700}
+
+    /* responsive */
+    @media (max-width:1024px){
+      .hero{grid-template-columns:1fr}
+      .sections{grid-template-columns:1fr}
+    }
+
+    /* =========================
+       DARK THEME
+       ========================= */
+    body.dark{
+      background-color:var(--d-bg);
+      color:var(--d-text);
+    }
+    body.dark .page{
+      background-image: var(--bg-image), linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.6));
+      background-blend-mode: multiply;
+    }
+    body.dark .intro,
+    body.dark .profile,
+    body.dark .card{
+      background:linear-gradient(180deg, rgba(12,18,28,0.72), rgba(8,12,18,0.6));
+      border:1px solid rgba(255,255,255,0.03);
+      color:var(--d-text);
+    }
+    body.dark .title .role{color:var(--d-muted)}
+    body.dark nav a{color:var(--d-muted)}
+    body.dark .text-muted{color:var(--d-muted)}
+    body.dark .skill{background:rgba(255,255,255,0.04);color:var(--d-text)}
+    body.dark .avatar{background:linear-gradient(135deg,#0b1220,#011627);color:var(--d-text)}
+    body.dark .btn.ghost{color:var(--d-text);border:1px solid rgba(255,255,255,0.04)}
+    body.dark .download-cv{background:linear-gradient(90deg,#7c3aed,#06b6d4)}
+
+    /* small animations */
+    .fade-in{animation:fadeIn .6s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="page fade-in" id="page">
+    <div class="bg-overlay" aria-hidden="true"></div>
+
+    <div class="container">
+      <!-- HEADER -->
+      <header>
+        <div class="brand">
+          <div class="logo" id="logoInitial">IS</div>
+          <div class="title">
+            <div class="name" id="nameTitle">Mustafo (Otaboyev)</div>
+            <div class="role" id="roleTitle">Frontend Developer • UI/UX interest</div>
+          </div>
+        </div>
+
+        <nav>
+          <button id="themeBtn" aria-pressed="false" title="Toggle theme">🌙 Tungi rejim</button>
+          <a id="githubLink" href="#" target="_blank" rel="noreferrer">GitHub</a>
+          <a id="portfolioLink" href="#" target="_blank" rel="noreferrer">Portfolio</a>
+        </nav>
+      </header>
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="intro">
+          <h1 id="heroHeading">Salom! Men — Mustafo, frontend dasturchiman</h1>
+          <p class="text-muted" id="heroText">
+            Men tezkor, chiroyli va funksional veb-interfeyslar yarataman. UX ga e'tibor, performans va toza kod — mening asosiy printsiplarim.
+          </p>
+
+          <div class="cta">
+            <a id="viewGithub" class="btn" href="#" target="_blank" rel="noreferrer">GitHub ko‘rib chiqish</a>
+            <a id="contactMail" class="btn ghost" href="#">Xabar yuborish</a>
+            <a id="downloadCv" class="download-cv" href="#">CV yuklab olish (PDF)</a>
+          </div>
+
+          <!-- short highlights -->
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <div style="padding:10px;border-radius:10px;background:rgba(0,0,0,0.03);font-weight:700">5+ Loyihalar</div>
+            <div style="padding:10px;border-radius:10px;background:rgba(0,0,0,0.03);font-weight:700">HTML/CSS/JS</div>
+            <div style="padding:10px;border-radius:10px;background:rgba(0,0,0,0.03);font-weight:700">Freelance & Full-time</div>
+          </div>
+        </div>
+
+        <aside class="profile">
+          <div class="avatar" id="avatar">IS</div>
+          <div style="font-weight:700" id="personName">Mustafo Otaboyev</div>
+          <div class="small" id="personRole">Frontend Developer • HTML / CSS / JavaScript</div>
+          <div class="small">Xorazm, Oʻzbekiston</div>
+        </aside>
+      </section>
+
+      <!-- MAIN SECTIONS -->
+      <main class="sections">
+        <section class="card">
+          <div class="section-title">
+            <h3>Men haqimda</h3>
+            <div class="text-muted">Oxirgi yangilanish: <span id="updated">2025</span></div>
+          </div>
+          <p class="text-muted">
+            Assalomu alaykum! Men Mufstafo, frontend yoʻnalishida ishlayman. Veb-saytlar, landing page'lar
+            va interaktiv ilovalarni ishlab chiqish bo‘yicha tajribam bor. Kodni toza va tushunarli yozishga,
+            sahifa yuklanish tezligiga va responsive dizayn printsiplariga e’tibor beraman.
+          </p>
+
+          <div style="margin-top:14px">
+            <h4>Tajriba (tanlangan)</h4>
+            <div class="list">
+              <div class="item">
+                <h4>Frontend ishlab chiquvchi — Kompaniya A</h4>
+                <div class="meta">2023 — hozirgi vaqti • Urganch, Xorazm</div>
+                <div style="margin-top:8px" class="text-muted">Asosiy vazifalar: responsiv sahifalar, UI komponentlar, performans optimizatsiyasi.</div>
+              </div>
+
+              <div class="item">
+                <h4>Freelance — Mustaqil loyiha</h4>
+                <div class="meta">2021 — 2023</div>
+                <div style="margin-top:8px" class="text-muted">Mijozlar uchun landing page va e-commerce katalog sahifalari yaratdim.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <h4>Ta'lim</h4>
+            <div class="text-muted">Xorazm Davlat Universiteti — Informatika (2018–2022)</div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Skills / Projects / Contact -->
+        <aside class="card">
+          <div class="section-title">
+            <h3>Ko‘nikmalar</h3>
+          </div>
+
+          <div class="skills" id="skillsList">
+            <!-- JS will inject -->
+          </div>
+
+          <div style="margin-top:14px">
+            <div class="section-title"><h3>Loyihalar</h3></div>
+            <div id="projectsList" class="list">
+              <!-- JS inject -->
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <div class="section-title"><h3>Aloqa</h3></div>
+            <p class="text-muted">Email: <a id="contactEmail" href="otaboyevmustafo020@example.com">you@example.com</a></p>
+            <p class="text-muted">Telefon: <span id="phoneText">+998 99 680 67 69</span></p>
+
+            <form class="contact-form" id="contactForm" style="margin-top:8px">
+              <label for="cname">Mustafo</label>
+              <input id="cname" placeholder="Ismingiz" />
+              <label for="cmsg">Xabar</label>
+              <textarea id="cmsg" placeholder="Xabaringiz..."></textarea>
+              <button class="btn" id="sendBtn" style="margin-top:10px;border:none;cursor:pointer">Yuborish</button>
+            </form>
+          </div>
+        </aside>
+      </main>
+
+      <!-- FOOTER -->
+      <footer style="margin-top:18px;text-align:center;color:rgba(2,6,23,0.6);font-size:13px">
+        © <span id="year"></span> MUSTAFO OTABOYEV — Barcha huquqlar himoyalangan
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    /* =========================
+       USER CONFIG - O'ZGARTIRISH
+       ========================= */
+    const CONFIG = {
+      NAME: "Mustafo Otaboyev",
+      ROLE: "Frontend Developer",
+      LOCATION: "Xorazm, Xiva",
+      EMAIL: "otaboyevmustafo020@gmail.com",
+      PHONE: "+998 99 680 57 59",
+      GITHUB: "https://github.com/YOUR_GITHUB",
+      PORTFOLIO: "https://your-portfolio.example",
+      CV_FILENAME: "ISMI_CV.txt", // downloaded CV filename
+      // Projects - to'ldiring: title, desc, tech (array), demo (optional), repo (optional)
+      PROJECTS: [
+        {
+          title: "Personal Portfolio",
+          desc: "Toʻliq responsive portfolio sayt — HTML, CSS, Vanilla JS.",
+          tech: ["HTML", "CSS", "JavaScript"],
+          demo: "",
+          repo: ""
+        },
+        {
+          title: "E-commerce Catalog",
+          desc: "Mahsulot roʻyxati va filtrlar bilan interaktiv katalog.",
+          tech: ["HTML", "CSS", "JS"],
+          demo: "",
+          repo: ""
+        },
+        {
+          title: "Mini-Game (Canvas)",
+          desc: "HTML5 Canvas yordamida kichik oʻyin.",
+          tech: ["Canvas", "JS"],
+          demo: "",
+          repo: ""
+        }
+      ],
+      SKILLS: ["HTML", "CSS", "Vanilla JS", "Responsive Design", "Git", "Basic React"]
+    };
+
+    /* =========================
+       INITIAL DOM FILL
+       ========================= */
+    document.getElementById('nameTitle').textContent = CONFIG.NAME;
+    document.getElementById('heroHeading').textContent = `Salom! Men — ${CONFIG.NAME}`;
+    document.getElementById('personName').textContent = CONFIG.NAME;
+    document.getElementById('personRole').textContent = CONFIG.ROLE + ' • ' + CONFIG.SKILLS[0];
+    document.getElementById('avatar').textContent = CONFIG.NAME.split(' ')[0]?.[0]?.toUpperCase() || 'I';
+    document.getElementById('logoInitial').textContent = (CONFIG.NAME.split(' ')[0]||'I').slice(0,2).toUpperCase();
+    document.getElementById('contactEmail').textContent = CONFIG.EMAIL;
+    document.getElementById('contactEmail').href = `mailto:${CONFIG.EMAIL}`;
+    document.getElementById('phoneText').textContent = CONFIG.PHONE;
+    document.getElementById('updated').textContent = new Date().getFullYear();
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('githubLink').href = CONFIG.GITHUB;
+    document.getElementById('portfolioLink').href = CONFIG.PORTFOLIO;
+    document.getElementById('viewGithub').href = CONFIG.GITHUB;
+    document.getElementById('contactMail').href = `mailto:${CONFIG.EMAIL}`;
+
+    // Skills
+    const skillsWrap = document.getElementById('skillsList');
+    CONFIG.SKILLS.forEach(s=>{
+      const el = document.createElement('div');
+      el.className = 'skill';
+      el.textContent = s;
+      skillsWrap.appendChild(el);
+    });
+
+    // Projects
+    const projectsWrap = document.getElementById('projectsList');
+    CONFIG.PROJECTS.forEach(p=>{
+      const el = document.createElement('div');
+      el.className = 'item';
+      el.innerHTML = `<h4>${p.title}</h4><div class="meta">${p.tech.join(' • ')}</div><p class="text-muted" style="margin-top:8px">${p.desc}</p>`;
+      // optional links
+      const links = document.createElement('div'); links.style.marginTop='8px';
+      if(p.demo){
+        const a = document.createElement('a'); a.href=p.demo; a.textContent='Live'; a.target='_blank'; a.style.marginRight='10px';
+        links.appendChild(a);
+      }
+      if(p.repo){
+        const b = document.createElement('a'); b.href=p.repo; b.textContent='Repo'; b.target='_blank';
+        links.appendChild(b);
+      }
+      el.appendChild(links);
+      projectsWrap.appendChild(el);
+    });
+
+    /* =========================
+       THEME TOGGLE (Light/Dark)
+       - Saves choice to localStorage
+       - Sets initial theme based on localStorage or prefers-color-scheme
+       ========================= */
+    const themeBtn = document.getElementById('themeBtn');
+    function setTheme(dark){
+      if(dark){
+        document.body.classList.add('dark');
+        themeBtn.textContent = '☀️ Kunduzgi rejim';
+        themeBtn.setAttribute('aria-pressed','true');
+      } else {
+        document.body.classList.remove('dark');
+        themeBtn.textContent = '🌙 Tungi rejim';
+        themeBtn.setAttribute('aria-pressed','false');
+      }
+    }
+    // initialize
+    const saved = localStorage.getItem('portfolio-theme');
+    if(saved === 'dark'){ setTheme(true); }
+    else if(saved === 'light'){ setTheme(false); }
+    else {
+      // fallback to system preference
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setTheme(prefersDark);
+    }
+
+    themeBtn.addEventListener('click', ()=>{
+      const isDark = document.body.classList.contains('dark');
+      setTheme(!isDark);
+      localStorage.setItem('portfolio-theme', !isDark ? 'dark' : 'light');
+    });
+
+    /* =========================
+       CONTACT FORM -> opens mailto
+       ========================= */
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('cname').value || 'No name';
+      const msg = document.getElementById('cmsg').value || '';
+      const subject = encodeURIComponent('Portfolio xabari — ' + name);
+      const body = encodeURIComponent(msg + '\n\nIsm: ' + name);
+      // open default mail client
+      window.location.href = `mailto:${CONFIG.EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    /* =========================
+       CV DOWNLOAD (simple text CV generator)
+       - Generates basic CV text and downloads as .txt
+       - If siz PDF kerak bo'lsa, men PDF generatsiya code yoki ready-made PDF beraman
+       ========================= */
+    document.getElementById('downloadCv').addEventListener('click', function(e){
+      e.preventDefault();
+      const cv = [
+        `${CONFIG.NAME}`,
+        `${CONFIG.ROLE}`,
+        `Email: ${CONFIG.EMAIL}`,
+        `Tel: ${CONFIG.PHONE}`,
+        '',
+        'Qisqacha:',
+        'Frontend developer — HTML, CSS, JavaScript bilan ishlayman. Loyihalar: ' + CONFIG.PROJECTS.map(p=>p.title).join(', '),
+        '',
+        'Koʻnikmalar: ' + CONFIG.SKILLS.join(', '),
+        '',
+        'Taʼlim: Xorazm Davlat Universiteti — Informatika',
+        '',
+        'Portfolio: ' + CONFIG.PORTFOLIO,
+        'GitHub: ' + CONFIG.GITHUB
+      ].join('\n');
+
+      const blob = new Blob([cv], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = CONFIG.CV_FILENAME; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    /* =========================
+       SMALL UX: click email to copy
+       ========================= */
+    document.getElementById('contactEmail').addEventListener('click', function(e){
+      e.preventDefault();
+      navigator.clipboard?.writeText(CONFIG.EMAIL).then(()=>{ alert('Email nusxalandi: ' + CONFIG.EMAIL); }).catch(()=>{ window.location.href = `mailto:${CONFIG.EMAIL}`; });
+    });
+
+    /* =========================
+       BACKGROUND IMAGE NOTES:
+       - Replace --bg-image URL in :root with actual image of Xorazm (Xiva, Urganch, Amudaryo).
+       - Example: --bg-image: url("images/xiva_wall.jpg");
+       ========================= */
+
+  </script>
+</body>
+</html>
